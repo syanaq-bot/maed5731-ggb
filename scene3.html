@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 3 · Rotate the tilted ellipse</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}
+  #ggb-element{position:fixed;inset:0}
+  #ggb-element iframe{width:100%!important;height:100%!important;border:0;display:block}
+  #hint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    font:14px/1.6 -apple-system,"Segoe UI",Arial,sans-serif;color:#8a8272;background:#fff;
+    transition:opacity .4s;z-index:5}
+  #hint.gone{opacity:0;pointer-events:none}
+  #play{position:fixed;right:16px;bottom:16px;z-index:9;display:none;
+    font:600 13px/1 -apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.04em;
+    color:#fff;background:#23201B;border:2px solid #23201B;border-radius:999px;
+    padding:10px 18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  #play:hover{background:#3A3630}
+  #play.on{background:#E4572E;border-color:#E4572E}
+</style>
+</head>
+<body>
+<div id="ggb-element"></div>
+<div id="hint">Loading GeoGebra…</div>
+<button id="play">Play</button>
+
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<script>
+var params = {
+  appName: 'classic', perspective: 'G',
+  width: window.innerWidth, height: window.innerHeight, language: 'en',
+  showToolBar: false, showAlgebraInput: false, showMenuBar: false,
+  showAlgebraView: false, showResetIcon: true, enableRightClick: false,
+  appletOnLoad: function (api) {
+    document.getElementById('hint').classList.add('gone');
+    try { api.setSize(window.innerWidth, window.innerHeight); } catch (e) {}
+    var run = function (c) { try { api.evalCommand(c); } catch (e) {} };
+    run('th = Slider(0, 1.5708, 0.005)');
+    api.setValue('th', 0);
+    run('orig: x^2 - 2*x*y + 2*y^2 = 4');
+    run('C0 = (x*cos(th) - y*sin(th))');
+    run('S0 = (x*sin(th) + y*cos(th))');
+    run('rot: C0^2 - 2*C0*S0 + 2*S0^2 = 4');
+    run('thdeg = th*180/pi');
+    run('lab = Text("x^2 - 2xy + 2y^2 = 4, rotated by theta  ·  area stays 4 pi", (-6.3, -4.15))');
+    run('t1 = Text("theta = " + thdeg + " deg", (-6.3, 3.9))');
+    run('t2 = Text("target: the xy term disappears", (-6.3, 3.52))');
+    run('t3 = Text("area = 4 pi = 12.57", (-6.3, 3.14))');
+    api.setColor('orig',150,150,150); api.setLineThickness('orig',3);
+    run('SetLineStyle(orig, 2)');
+    api.setColor('rot',210,70,50); api.setLineThickness('rot',6);
+    run('SetCaption(orig, "original")'); run('SetLabelMode(orig,3)');
+    run('SetBackgroundColor(lab,255,255,255)');
+    run('SetBackgroundColor(t1,255,236,200)');
+    run('SetBackgroundColor(t2,240,240,240)');
+    run('SetBackgroundColor(t3,255,243,205)');
+    api.setCoordSystem(-7, 7, -5.0, 4.6);
+    run('SetAxesRatio(1,1)');
+
+    window.addEventListener('resize', function () {
+      var f = document.querySelector('#ggb-element iframe');
+      if (f) { f.style.width = window.innerWidth + 'px'; f.style.height = window.innerHeight + 'px'; }
+      try { api.setSize(window.innerWidth, window.innerHeight); } catch (e) {}
+    });
+  }
+};
+window.addEventListener('load', function () { new GGBApplet(params, true).inject('ggb-element'); });
+</script>
+</body>
+</html>
