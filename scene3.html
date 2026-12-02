@@ -36,8 +36,8 @@ var params = {
     document.getElementById('hint').classList.add('gone');
     try { api.setSize(window.innerWidth, window.innerHeight); } catch (e) {}
     var run = function (c) { try { api.evalCommand(c); } catch (e) {} };
-    run('th = Slider(0, 1.5708, 0.005)');
-    api.setValue('th', 0);
+    run('th = Slider(0, 1.5708, 0.0001)');
+    api.setValue('th', 0.5535);
     run('orig: x^2 - 2*x*y + 2*y^2 = 4');
     run('C0 = (x*cos(th) - y*sin(th))');
     run('S0 = (x*sin(th) + y*cos(th))');
